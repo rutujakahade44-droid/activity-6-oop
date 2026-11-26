@@ -1,0 +1,85 @@
+import javax.swing.*;
+import java.awt.event.*;
+
+public class StudentRegistrationSystem extends JFrame implements ActionListener {
+
+    JLabel l1, l2, l3;
+    JTextField t1, t2, t3;
+    JButton b1, b2;
+
+    StudentRegistrationSystem() {
+
+        setTitle("Student Registration");
+        setSize(400, 300);
+        setLayout(null);
+
+        l1 = new JLabel("Student Name:");
+        l1.setBounds(40, 40, 120, 30);
+        add(l1);
+
+        t1 = new JTextField();
+        t1.setBounds(160, 40, 150, 30);
+        add(t1);
+
+        l2 = new JLabel("Roll Number:");
+        l2.setBounds(40, 90, 120, 30);
+        add(l2);
+
+        t2 = new JTextField();
+        t2.setBounds(160, 90, 150, 30);
+        add(t2);
+
+        l3 = new JLabel("Email:");
+        l3.setBounds(40, 140, 120, 30);
+        add(l3);
+
+        t3 = new JTextField();
+        t3.setBounds(160, 140, 150, 30);
+        add(t3);
+
+        b1 = new JButton("Submit");
+        b1.setBounds(70, 200, 100, 30);
+        add(b1);
+
+        b2 = new JButton("Reset");
+        b2.setBounds(190, 200, 100, 30);
+        add(b2);
+
+        b1.addActionListener(this);
+        b2.addActionListener(this);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == b1) {
+
+            String name = t1.getText();
+            String roll = t2.getText();
+            String email = t3.getText();
+
+            if (name.isEmpty() || roll.isEmpty() || email.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Fill all fields!");
+            } else {
+                JOptionPane.showMessageDialog(this,
+                    "Registration Successful!\n" +
+                    "Name: " + name +
+                    "\nRoll No: " + roll +
+                    "\nEmail: " + email);
+            }
+        }
+
+        if (e.getSource() == b2) {
+            t1.setText("");
+            t2.setText("");
+            t3.setText("");
+        }
+    }
+
+    public static void main(String[] args) {
+        new StudentRegistrationSystem();
+    }
+}
